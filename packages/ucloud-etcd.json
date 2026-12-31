@@ -1,0 +1,57 @@
+{
+  "name": "ucloud-etcd",
+  "summary": "Dedicated mTLS Raft etcd v3 state store for Cluster 0 controllers",
+  "priority": "essential",
+  "driver": "host-binary",
+  "target_scope": "controllers-only",
+  "drain_policy": "never",
+  "quorum_gate": true,
+  "triggers_reboot": false,
+  "pre_depends": [
+    {
+      "package": "ucloud-node",
+      "min_version": "0.2.2"
+    }
+  ],
+  "step_policy": "direct",
+  "catalog": [
+    {
+      "version": "v3.5.17",
+      "artifacts": {
+        "amd64": {
+          "urls": [
+            "https://github.com/etcd-io/etcd/releases/download/v3.5.17/etcd-v3.5.17-linux-amd64.tar.gz"
+          ],
+          "sha256": "eff6ac621d41711085d0f38fab17d8fa3705f6326c3ff11301a1f5a71fc94edd",
+          "format": "tar-gz"
+        },
+        "arm64": {
+          "urls": [
+            "https://github.com/etcd-io/etcd/releases/download/v3.5.17/etcd-v3.5.17-linux-arm64.tar.gz"
+          ],
+          "sha256": "7d717a62520bf39fa1115dfbb1df79479ff74b5eda0914f4132bfa60a48b9549",
+          "format": "tar-gz"
+        }
+      }
+    },
+    {
+      "version": "v3.5.37",
+      "artifacts": {
+        "amd64": {
+          "urls": [
+            "https://github.com/etcd-io/etcd/releases/download/v3.5.37/etcd-v3.5.37-linux-amd64.tar.gz"
+          ],
+          "sha256": "0efac60d0d5546b1745a52856fd7d3317b1485a2b5f4abbed0f45a2d39cd8974",
+          "format": "tar-gz"
+        },
+        "arm64": {
+          "urls": [
+            "https://github.com/etcd-io/etcd/releases/download/v3.5.37/etcd-v3.5.37-linux-arm64.tar.gz"
+          ],
+          "sha256": "36cb9db788a32623dcdd2695d2f69eed46ea308907e00d37fe057710bf841aa0",
+          "format": "tar-gz"
+        }
+      }
+    }
+  ]
+}

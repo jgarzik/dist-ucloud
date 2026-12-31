@@ -1,0 +1,31 @@
+{
+  "name": "os-ubuntu-24.04",
+  "summary": "Ubuntu 24.04 LTS (noble) host OS prerequisites and kernel modules",
+  "priority": "essential",
+  "driver": "os-apt",
+  "target_scope": "all-nodes",
+  "drain_policy": "never",
+  "quorum_gate": false,
+  "triggers_reboot": true,
+  "step_policy": "direct",
+  "os_spec": {
+    "distro_id": "ubuntu",
+    "codenames": ["noble"],
+    "required_apt_packages": [
+      "ca-certificates",
+      "curl",
+      "jq",
+      "nfs-common",
+      "nftables",
+      "open-iscsi",
+      "unattended-upgrades",
+      "wireguard-tools"
+    ],
+    "kernel_modules": ["iscsi_tcp"]
+  },
+  "catalog": [
+    {
+      "version": "24.04.2"
+    }
+  ]
+}

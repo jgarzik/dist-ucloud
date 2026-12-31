@@ -1,0 +1,34 @@
+{
+  "name": "ucloud-cli",
+  "summary": "Ulti-cloud administrator and user workstation CLI (clu)",
+  "priority": "standard",
+  "driver": "cli-deb",
+  "target_scope": "workstation",
+  "drain_policy": "never",
+  "quorum_gate": false,
+  "triggers_reboot": false,
+  "step_policy": "direct",
+  "catalog": [
+    {
+      "version": "0.2.2",
+      "artifacts": {
+        "amd64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.2.2/ucloud-cli_0.2.2_amd64.deb"
+          ],
+          "sha256": "12135cdf7ac8f0598341de0ba5f67bf4f5337c3abbfafa434670b0a0ecb231e5",
+          "size": 4624894,
+          "format": "deb"
+        },
+        "arm64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.2.2/ucloud-cli_0.2.2_arm64.deb"
+          ],
+          "sha256": "6006c89c3313fbbd774e44b111d960a695cfcb597ab0dc4006d2ec640541ddb4",
+          "size": 4553688,
+          "format": "deb"
+        }
+      }
+    }
+  ]
+}

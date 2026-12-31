@@ -1,0 +1,40 @@
+{
+  "name": "ucloud-node",
+  "summary": "Ulti-cloud host lifecycle daemon (clud) and Cluster 0 controller (ucloud-ctl)",
+  "priority": "essential",
+  "driver": "host-deb",
+  "target_scope": "controllers-first-then-workers",
+  "drain_policy": "never",
+  "quorum_gate": true,
+  "triggers_reboot": false,
+  "pre_depends": [
+    {
+      "package": "os-ubuntu-24.04",
+      "min_version": "24.04"
+    }
+  ],
+  "step_policy": "direct",
+  "catalog": [
+    {
+      "version": "0.2.2",
+      "artifacts": {
+        "amd64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.2.2/ucloud-node_0.2.2_amd64.deb"
+          ],
+          "sha256": "133d43e4d6b11ae880cb4fef566afda1f8936c01c3e958e7036320accb218003",
+          "size": 9233278,
+          "format": "deb"
+        },
+        "arm64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.2.2/ucloud-node_0.2.2_arm64.deb"
+          ],
+          "sha256": "73381063537a3c410d35b416dbc772fa2922ab4b99e8c62753e530854674047a",
+          "size": 8972836,
+          "format": "deb"
+        }
+      }
+    }
+  ]
+}

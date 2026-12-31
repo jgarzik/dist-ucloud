@@ -1,0 +1,24 @@
+name: Validate Archive
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Run archive unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build archives and verify upstream artifact SHA-256 digests
+        run: |
+          python3 scripts/build-archive.py \
+            --verify-upstream \
+            --output /tmp/dist-ucloud-ci

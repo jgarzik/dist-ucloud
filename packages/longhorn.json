@@ -1,0 +1,53 @@
+{
+  "name": "longhorn",
+  "summary": "Longhorn V1 distributed block storage engine",
+  "priority": "standard",
+  "driver": "helm-chart",
+  "target_scope": "cluster-singleton",
+  "drain_policy": "never",
+  "quorum_gate": false,
+  "triggers_reboot": false,
+  "pre_depends": [
+    {
+      "package": "os-ubuntu-24.04",
+      "min_version": "24.04"
+    }
+  ],
+  "step_policy": "minor-by-minor",
+  "chart_name": "longhorn",
+  "k8s_namespace": "longhorn-system",
+  "catalog": [
+    {
+      "version": "1.12.2",
+      "artifacts": {
+        "noarch": {
+          "urls": [
+            "https://github.com/longhorn/charts/releases/download/longhorn-1.12.2/longhorn-1.12.2.tgz"
+          ],
+          "sha256": "3514c3a802ec910b3e97698f0b816c038d66547e1bf3d1a4ebad44a9f5b8ac8a",
+          "size": 80743,
+          "format": "helm-tgz"
+        }
+      }
+    },
+    {
+      "version": "1.13.1",
+      "pre_depends": [
+        {
+          "package": "k3s",
+          "min_version": "1.34.0"
+        }
+      ],
+      "artifacts": {
+        "noarch": {
+          "urls": [
+            "https://github.com/longhorn/charts/releases/download/longhorn-1.13.1/longhorn-1.13.1.tgz"
+          ],
+          "sha256": "8f1fce6959cb6fd900213d56a2b9ae39764302bfc26f08df6e81d12c7f834f4d",
+          "size": 90858,
+          "format": "helm-tgz"
+        }
+      }
+    }
+  ]
+}
