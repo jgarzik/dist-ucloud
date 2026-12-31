@@ -1,14 +1,14 @@
 {
   "repo": "jgarzik/dist-ucloud",
   "channel": "stable",
-  "serial": 1,
-  "min_ucloud_version": "0.2.2",
+  "serial": 2,
+  "min_ucloud_version": "0.3.0",
   "phased_percent": 100,
   "valid_days": 21,
   "versions": {
     "os-ubuntu-24.04": "24.04.2",
-    "ucloud-node": "0.2.2",
-    "ucloud-cli": "0.2.2",
+    "ucloud-node": "0.3.0",
+    "ucloud-cli": "0.3.0",
     "ucloud-etcd": "v3.5.37",
     "k3s": "v1.37.4+k3s1",
     "cert-manager": "v1.22.0",
