@@ -50,6 +50,27 @@
           "format": "deb"
         }
       }
+    },
+    {
+      "version": "0.3.1",
+      "artifacts": {
+        "amd64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.3.1/ucloud-cli_0.3.1_amd64.deb"
+          ],
+          "sha256": "49064e2bd718677f552d528ed2171203d768ad325bee02389b0f1f21b456dd82",
+          "size": 5023246,
+          "format": "deb"
+        },
+        "arm64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.3.1/ucloud-cli_0.3.1_arm64.deb"
+          ],
+          "sha256": "af1741c7757026686dcb886d080eae34dcd21751b1166e14aee1f00ad32fea81",
+          "size": 4928706,
+          "format": "deb"
+        }
+      }
     }
   ]
 }

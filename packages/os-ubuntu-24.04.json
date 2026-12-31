@@ -1,6 +1,6 @@
 {
   "name": "os-ubuntu-24.04",
-  "summary": "Ubuntu 24.04 LTS (noble) host OS prerequisites and kernel modules",
+  "summary": "Ubuntu LTS (24.04 noble / 26.04 resolute) host OS prerequisites and kernel modules",
   "priority": "essential",
   "driver": "os-apt",
   "target_scope": "all-nodes",
@@ -10,7 +10,7 @@
   "step_policy": "direct",
   "os_spec": {
     "distro_id": "ubuntu",
-    "codenames": ["noble"],
+    "codenames": ["noble", "resolute"],
     "required_apt_packages": [
       "ca-certificates",
       "curl",

@@ -55,6 +55,11 @@ class ArchiveBuildTests(unittest.TestCase):
                         "longhorn",
                     }.issubset(names)
                 )
+                os_pkg = next(
+                    p for p in idx["packages"] if p["name"] == "os-ubuntu-24.04"
+                )
+                self.assertIn("noble", os_pkg["os_spec"]["codenames"])
+                self.assertIn("resolute", os_pkg["os_spec"]["codenames"])
 
     def test_rejects_yanked_target_version(self) -> None:
         pkgs = build_archive.load_packages(REPO_ROOT / "packages")
