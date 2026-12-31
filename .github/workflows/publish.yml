@@ -38,7 +38,7 @@ jobs:
       - name: Sign testing and stable Release.json via Keyless Sigstore OIDC
         run: |
           for ch in testing stable; do
-            cosign sign-blob --yes \
+            cosign sign-blob --yes --new-bundle-format \
               --bundle "site/dists/${ch}/Release.json.sigstore.json" \
               "site/dists/${ch}/Release.json"
           done
