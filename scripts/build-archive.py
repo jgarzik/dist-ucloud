@@ -24,7 +24,7 @@ USER_AGENT = "dist-ucloud-builder/1"
 
 def canonical_json_bytes(obj: Any) -> bytes:
     """Serialize obj as deterministic UTF-8 JSON with trailing newline."""
-    return (json.dumps(obj, indent=2, sort_keys=False) + "\n").encode("utf-8")
+    return (json.dumps(obj, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
 def load_packages(packages_dir: pathlib.Path) -> dict[str, dict[str, Any]]:
@@ -115,9 +115,8 @@ def check_no_cycles(by_name: dict[str, dict[str, Any]]) -> None:
     for name, spec in by_name.items():
         deps = list(spec.get("pre_depends", [])) + list(spec.get("depends", []))
         for entry in spec.get("catalog", []):
-            if entry["version"] == spec["version"]:
-                deps.extend(entry.get("pre_depends", []))
-                deps.extend(entry.get("depends", []))
+            deps.extend(entry.get("pre_depends", []))
+            deps.extend(entry.get("depends", []))
         for dep in deps:
             dep_pkg = dep["package"]
             if dep_pkg not in by_name:
@@ -148,41 +147,42 @@ def verify_upstream_artifacts(specs: list[dict[str, Any]]) -> None:
     for spec in specs:
         for entry in spec.get("catalog", []):
             for arch, art in entry.get("artifacts", {}).items():
-                url = art["urls"][0]
                 expected_sha = art["sha256"]
                 expected_size = art.get("size")
-                key = (url, expected_sha)
-                if key in checked:
-                    continue
-                req = urllib.request.Request(
-                    url, headers={"User-Agent": USER_AGENT}
-                )
-                hasher = hashlib.sha256()
-                total = 0
-                with urllib.request.urlopen(req, timeout=60) as resp:
-                    while True:
-                        chunk = resp.read(1024 * 1024)
-                        if not chunk:
-                            break
-                        hasher.update(chunk)
-                        total += len(chunk)
-                actual_sha = hasher.hexdigest()
-                if actual_sha != expected_sha:
-                    raise ValueError(
-                        f"SHA-256 mismatch for {spec['name']}@{entry['version']}"
-                        f" ({arch}) {url}: expected {expected_sha}, got "
-                        f"{actual_sha}"
+                for url in art["urls"]:
+                    key = (url, expected_sha)
+                    if key in checked:
+                        continue
+                    req = urllib.request.Request(
+                        url, headers={"User-Agent": USER_AGENT}
                     )
-                if expected_size is not None and total != expected_size:
-                    raise ValueError(
-                        f"size mismatch for {spec['name']}@{entry['version']}"
-                        f" ({arch}) {url}: expected {expected_size}, got {total}"
+                    hasher = hashlib.sha256()
+                    total = 0
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        while True:
+                            chunk = resp.read(1024 * 1024)
+                            if not chunk:
+                                break
+                            hasher.update(chunk)
+                            total += len(chunk)
+                    actual_sha = hasher.hexdigest()
+                    if actual_sha != expected_sha:
+                        raise ValueError(
+                            f"SHA-256 mismatch for {spec['name']}@"
+                            f"{entry['version']} ({arch}) {url}: expected "
+                            f"{expected_sha}, got {actual_sha}"
+                        )
+                    if expected_size is not None and total != expected_size:
+                        raise ValueError(
+                            f"size mismatch for {spec['name']}@"
+                            f"{entry['version']} ({arch}) {url}: expected "
+                            f"{expected_size}, got {total}"
+                        )
+                    print(
+                        f"verified {spec['name']}@{entry['version']} ({arch}): "
+                        f"{total} bytes"
                     )
-                print(
-                    f"verified {spec['name']}@{entry['version']} ({arch}): "
-                    f"{total} bytes"
-                )
-                checked.add(key)
+                    checked.add(key)
 
 
 def build_channel(

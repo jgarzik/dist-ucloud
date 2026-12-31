@@ -16,7 +16,9 @@ USER_AGENT = "dist-ucloud-bumper/1"
 
 
 def fetch_digest(url: str) -> tuple[str, int]:
-    """Download url and return (sha256_hex, byte_size)."""
+    """Download an HTTPS url and return (sha256_hex, byte_size)."""
+    if not url.startswith("https://"):
+        raise ValueError(f"artifact URL must use https://: {url!r}")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     hasher = hashlib.sha256()
     size = 0
@@ -69,8 +71,13 @@ def main() -> int:
         }
 
     catalog = pkg.setdefault("catalog", [])
+    existing = next(
+        (e for e in catalog if e["version"] == args.version), None
+    )
     catalog = [e for e in catalog if e["version"] != args.version]
-    catalog.append({"version": args.version, "artifacts": artifacts})
+    new_entry = dict(existing) if existing else {"version": args.version}
+    new_entry["artifacts"] = artifacts
+    catalog.append(new_entry)
     pkg["catalog"] = catalog
     pkg_path.write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
 

@@ -28,6 +28,8 @@ jobs:
 
       - name: Install cosign (keyless Sigstore OIDC signer)
         uses: sigstore/cosign-installer@d7d6bc7722e3daa8354c50bcb52f4837da5e9b6a # v3.8.1
+        with:
+          cosign-release: "v2.4.1"
 
       - name: Run archive unit tests
         run: python3 -m unittest discover -s tests -v
