@@ -77,6 +77,27 @@
           "format": "deb"
         }
       }
+    },
+    {
+      "version": "0.3.2",
+      "artifacts": {
+        "amd64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.3.2/ucloud-node_0.3.2_amd64.deb"
+          ],
+          "sha256": "614436e640d706672ce9834ddab46f5e17d75520226c2b40333469e933c8dd8a",
+          "size": 9952328,
+          "format": "deb"
+        },
+        "arm64": {
+          "urls": [
+            "https://github.com/jgarzik/ucloud/releases/download/v0.3.2/ucloud-node_0.3.2_arm64.deb"
+          ],
+          "sha256": "f1e773e4c497e1f667c9e9b4756c7e1dd7de93ca34c1b1bf56af1e24dfc81df8",
+          "size": 9659766,
+          "format": "deb"
+        }
+      }
     }
   ]
 }
